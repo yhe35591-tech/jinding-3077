@@ -1,49 +1,184 @@
-<!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f4ef">
-<title>金顶云上食站 · 三维漫游</title>
-<meta name="description" content="峨眉山金顶，云上食站。旋转三维模型，轻触光点查看门头、一层餐厅与二层阁楼的设计效果图。">
-<meta property="og:title" content="金顶云上食站 · 三维漫游">
-<meta property="og:description" content="轻触模型上的光点，走进云上食站。">
-<meta property="og:image" content="https://yhe35591-tech.github.io/jinding-3077/art/v06-s.webp">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>云上食站 · 峨眉山金顶</title>
+<meta name="description" content="峨眉山金顶云上食站。看临水外立面，点平面图编号查看一楼餐厅和二楼的 14 个室内视角。">
+<meta name="theme-color" content="#f7f4ee">
+<meta property="og:title" content="云上食站 · 峨眉山金顶">
+<meta property="og:description" content="外立面、一楼餐厅、二楼，共 15 个视角。点击平面图上的编号查看效果图。">
+<meta property="og:image" content="https://yhe35591-tech.github.io/jinding-3077/views/street.webp">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="tour.css">
-</head><body>
-<svg class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="home" viewBox="0 0 24 24"><path d="M2 11 12 3 22 11M5 9v12h14V9M10 21v-7h4v7"/></symbol>
-<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
-<symbol id="loft" viewBox="0 0 24 24"><path d="M2 11 12 3 22 11M4 11h16M5 11v9h14v-9M9 11v9m6-9v9"/></symbol>
-<symbol id="center" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3.5"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-<symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 3 5-6 5 6"/></symbol>
-</defs></svg>
-<main>
-<header>
-<div class="brand"><img src="mark.svg" width="37" height="45" alt="金顶"><h1>云上食站</h1><span>峨眉山 · 3077 m</span></div>
-<nav id="floors" aria-label="选择空间">
-<button aria-pressed="true"><svg><use href="#home"/></svg>建筑外观</button>
-<button aria-pressed="false"><svg><use href="#layers"/></svg>一层餐厅</button>
-<button aria-pressed="false"><svg><use href="#loft"/></svg>二层阁楼</button>
-</nav>
-<button id="album"><svg><use href="#picture"/></svg>效果图集<span>11</span></button>
+<style>*{box-sizing:border-box} :root{--ink:#30261f;--red:#96361e;--stone:#e6ded2;--line:#d9cfc0;--paper:#f7f4ee;--muted:#74614f;color-scheme:light}
+html{min-height:100%;background:var(--paper);color:var(--ink);font:15px/1.5 "Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif}
+body,figure,h1,h2,p{margin:0}button{font:inherit;line-height:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px dashed #9f5a34;outline-offset:3px}
+button:disabled{cursor:auto}img,svg{display:block}img{max-width:100%;user-select:none;-webkit-user-drag:none}svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}button:active{opacity:.8}a{color:inherit}
+[hidden]{display:none!important}main{width:min(94%,max(1050px,148svh),1700px);margin:auto;padding:clamp(14px,2.5vh,32px) 0 24px}
+.exterior main{width:min(94%,max(916px,132svh),1650px)}.together main{width:min(94%,1700px)}
+header,.brand,.pagination,.floors,.caption,.cap,.controls,.refs,.planTitle,dialog .bar,.entry{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:clamp(12px,2vh,24px);margin-bottom:clamp(16px,2.25vh,28px);gap:16px}
+.brand{gap:14px}h1{font:700 clamp(24px,2.1vw,34px)/1.2 "Songti SC","SimSun",serif;letter-spacing:.13em;color:#85351f;white-space:nowrap}
+.brand small{font-size:12px;letter-spacing:.16em;border-left:1px solid #c8b9aa;padding:1px 0 1px 15px;color:#7a5d47;white-space:nowrap}
+.floors{gap:clamp(6px,1.1vw,20px)}.floors button{position:relative;padding:9px 13px;letter-spacing:.04em;white-space:nowrap;border-radius:5px;color:#624e40}
+.floors b,.index,.tile i,.count{font:400 16px/1.3 Georgia,serif;letter-spacing:.04em;color:#9d765c}
+.floors b{font-size:14px;margin-right:9px;color:inherit;opacity:.8}
+.floors button:hover,.circle:hover{background:#eee6da}.floors button[aria-pressed=true]{color:white;background:#923820}.floors button[aria-pressed=true] b{opacity:.9}
+.pagination{gap:10px}.count{color:#89745f;font-size:14px;white-space:nowrap;margin-right:8px;font-variant-numeric:tabular-nums}.count strong{color:#9e3b1a;font-size:20px}.circle{border:1px solid #cfc0af;border-radius:50%;display:grid;place-items:center;width:40px;height:40px}.circle svg{width:20px;height:20px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 23.5%;gap:clamp(18px,2vw,38px);align-items:stretch}
+.exterior .stage{grid-template-columns:minmax(0,1fr) 23%}
+.items{display:grid;grid-template-columns:1fr;align-items:center;gap:1.8%}
+.frame{position:relative;width:100%;cursor:zoom-in;display:grid;place-items:center;outline-offset:3px;min-width:0}
+.frame img{width:100%;height:auto;object-fit:contain}.expand,.tag{position:absolute;color:#fff;display:grid;place-items:center;background:#241812a8;border:1px solid #ffffff45}
+.expand{bottom:14px;right:14px;width:39px;height:39px;border-radius:50%}.expand svg{width:20px;height:20px}
+.tag{top:12px;left:12px;padding:5px 11px;border-radius:4px;font-size:13px;letter-spacing:.04em}.together .items{grid-template-columns:1fr 1fr;align-items:start}
+.together .stage,.exterior.together .stage{display:block}#photos{min-width:0}
+.caption{justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(12px,1.7vh,21px)}
+.cap{gap:15px}.index{font-size:23px;color:var(--red);border-right:1px solid #cabba9;padding-right:15px}
+h2{font-weight:500;line-height:1.4;font-size:clamp(18px,1.45vw,25px);letter-spacing:.035em}
+.controls,.refs{gap:7px}.control{font-size:13px;display:flex;align-items:center;gap:7px;color:#67452f;border:1px solid #d5c5b5;border-radius:24px;padding:7px 13px;white-space:nowrap}.control svg{width:16px;height:16px}
+.control:hover,.refs button:hover{background:#eee7da}.control[aria-pressed=true]{background:#643826;border-color:#643826;color:white}.refs button{font-size:13px;padding:6px 8px;border-radius:6px}.refs [aria-pressed=true]{color:var(--red);background:#eee5d8}
+aside{border-left:1px solid var(--line);padding-left:clamp(12px,1.7vw,29px);display:flex;flex-direction:column;justify-content:center;gap:15px;min-width:0}
+.planTitle{font-size:15px;justify-content:space-between;color:#534439;letter-spacing:.03em}.planTitle small{font-size:12px;color:var(--muted)}
+.plan{position:relative;width:100%;margin:auto 0;flex:none}#mapWrap .plan{margin:0}
+.plan svg,.plan>img{width:100%;height:auto}.plan svg{stroke:none;fill:#000;mix-blend-mode:multiply;opacity:.72}
+.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff8ef;width:clamp(26px,2.22vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;background:#523726;box-shadow:0 1px 7px #32180046;font:600 clamp(12px,1vw,17px) Arial}
+.pin:after{content:"";position:absolute;inset:-5px;border-radius:50%}.pin:hover,.pin[aria-current=true]{background:#df5317;box-shadow:0 0 0 6px #da702446,0 1px 5px #3f17073d;z-index:1}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(9px,1.2vw,22px);margin-top:clamp(15px,2.25vh,32px)}
+.tile{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;font-size:clamp(11px,1vw,16px);color:#4c3f34}
+.tile img{width:100%;height:auto;object-fit:contain;opacity:.82}.tile i{font-style:normal;font-size:.93em;color:#a57252;margin-right:8px}
+.tile[aria-current=true] img,.tile:hover img{opacity:1}.tile[aria-current=true] img{outline:2px solid #ad4625;outline-offset:2px}.tile[aria-current=true]{color:var(--red)}
+
+
+
+dialog{border:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#19150f;color:white;padding:0}dialog::backdrop{background:#100e0c}body:has(dialog[open]){overflow:hidden}
+dialog .bar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);gap:12px;white-space:nowrap;font-size:14px;background:#100c08b8;border-radius:40px;padding:6px}
+dialog .circle,.exit{color:white;background:#1f181497;border-color:#ffffff60}dialog .circle:hover{background:#37271b}.exit{position:absolute;top:14px;right:15px}
+#canvas{width:100%;height:100%;overflow:auto;display:grid;place-items:center}#big{max-width:none;width:100%;height:100dvh;object-fit:contain;cursor:zoom-in}#canvas.detail{display:block}#canvas.detail #big{min-width:160%;width:auto;min-height:120%;height:auto;cursor:zoom-out}
+@media(max-width:1130px){.brand small{display:none}header{gap:8px}.floors button{font-size:14px;padding:8px 11px}.planTitle{font-size:13px}.planTitle small{font-size:11px}.caption{gap:10px}.cap{gap:10px}.index{padding-right:10px}.tile i{margin-right:5px}aside{padding-left:14px}.circle{width:36px;height:36px}.tile{font-size:clamp(10px,1.18vw,13px)}}
+@media(max-width:810px),(orientation:portrait) and (max-width:1050px){
+main,.exterior main,.together main{width:93%;padding:15px 0 26px}
+header{display:grid;grid-template-columns:1fr auto;row-gap:14px;margin-bottom:14px;padding:0 0 14px}
+.floors{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:.95fr 1.2fr .85fr;gap:6px}
+.floors button{text-align:center;font-size:14px;padding:8px 1px;border:1px solid #d9cec0}.floors button[aria-pressed=true]{border-color:var(--red)}
+.floors b{margin-right:7px;font-size:12px}.pagination{gap:7px}.count{margin-right:4px}.circle{width:35px;height:35px}h1{font-size:24px}
+.stage,.exterior .stage{display:contents}#photos{order:1}main{display:flex;flex-direction:column}
+#mapWrap{order:4;border:0;padding:16px 0 0;border-top:1px solid var(--line);gap:10px;align-items:center;margin-top:20px}
+.strip{order:3;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 9px;margin-top:18px}
+
+.tile{font-size:clamp(10px,2.7vw,14px);gap:5px;align-items:center}
+
+.tile i{display:none}
+.plan{width:min(89%,400px)}.planTitle{width:100%;font-size:14px}.planTitle small{font-size:12px}.pin{width:31px;font-size:14px}
+.together .items{display:flex;flex-direction:column;gap:10px}.together .stage{order:1}
+.caption{margin-top:12px;gap:10px}.index{font-size:18px}.cap{gap:9px}h2{font-size:16px}.control,.refs button{font-size:12px;padding:7px 10px}.control{gap:5px}.control svg{width:14px;height:14px}
+.expand{right:9px;bottom:9px;width:33px;height:33px}.expand svg{width:17px;height:17px}.tag{font-size:11px;top:8px;left:8px}
+}
+@media(max-width:365px){h1{font-size:21px}.cap{gap:7px}.index{padding-right:6px}.control{padding:6px 8px}h2{font-size:15px}.floors button{font-size:13px}}
+@media(min-width:530px) and (max-width:810px){.brand small{display:block}}
+
+.exterior:not(.together) .stage{display:block}.exterior:not(.together) #photos{margin:0 auto;width:min(100%,max(560px,calc(133svh - 228px)))}.exterior:not(.together) main{max-width:max(910px,calc(133svh - 228px))}
+
+#level1{aspect-ratio:1140/1433}#level2{aspect-ratio:1200/1536}
+#img[data-key="street"]{aspect-ratio:1447/1087}
+#img[data-key^="f1"],.f1 .strip img{aspect-ratio:16/9}
+#img[data-key^="f2"],.f2 .strip img{aspect-ratio:8/5}
+.frame img{background:#ede7de}
+@supports not (height:100svh) { main,.exterior main{width:94%}dialog,#big{height:100vh} }
+</style></head>
+<body class="exterior"><main><header>
+<div class="brand"><h1>云上食站</h1><small>峨眉山 · 金顶</small></div>
+<nav class="floors" aria-label="切换区域"><button data-floor="0"><b>01</b>外立面</button><button data-floor="1"><b>02</b>一楼餐厅</button><button data-floor="2"><b>03</b>二楼</button></nav>
+<div class="pagination"><span class="count"><strong id="n">01</strong> / <span id="total">01</span></span><button class="circle" data-dir="-1" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><button class="circle" data-dir="1" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>
 </header>
-<section id="scene" aria-label="云上食站三维模型">
-<div id="stage"></div>
-<div id="spots"></div>
-<div id="loading"><div></div><span>正在加载三维模型</span></div>
-<div id="tools"><button id="zoomIn" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button><button id="zoomOut" aria-label="缩小" title="缩小"><svg><use href="#minus"/></svg></button><button id="recenter" title="重置视角" aria-label="重置视角"><svg><use href="#center"/></svg></button></div>
+<div class="stage">
+<section id="photos">
+<div class="items">
+<button class="frame" id="ref" hidden aria-label="放大参考图"><img alt="" id="refImage"><span class="tag" id="refCaption"></span><span class="expand"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></span></button>
+<button class="frame" id="hero" aria-label="放大效果图"><img alt="临水地面视角" id="img" src="views/street.webp" data-key="street" fetchpriority="high"><span class="tag" id="renderTag" hidden>效果图</span><span class="expand"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></span></button>
+</div>
+<div class="caption">
+<div class="cap" aria-live="polite"><span class="index"></span><h2></h2></div>
+<div class="controls"><div class="refs"></div><button id="compare" class="control" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20"/></svg><span>模型对照</span></button></div>
+</div>
 </section>
-<footer><div class="bar"><b id="caption">建筑外观</b><span id="tip">拖动旋转模型，轻触光点看效果图</span></div>
-<div id="film" aria-label="全部效果图"></div></footer>
+
+<aside id="mapWrap" hidden><div class="planTitle"><span id="mapTitle">一楼平面</span><small>点击编号切换</small></div>
+<div class="plan" id="level1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="78 76 1140 1433" aria-label="一楼室内平面布置图" role="img"><defs><clipPath id="interior"><path d="M122 1468V589L339 214H404V169H745V214H766V107H978V214H1174V1468Z"/></clipPath></defs><image width="1450" height="1590" clip-path="url(#interior)" data-plan="views/map1.png"/></svg></div>
+<div class="plan" id="level2"><img width="1200" height="1536" alt="二楼平面" data-plan="views/map2.webp"></div></aside>
+</div>
+<nav class="strip" aria-label="切换图片" hidden></nav>
 </main>
-<dialog id="viewer" aria-label="效果图">
-<div class="screen"><div class="viewerHead"><div><small id="tag"></small><strong id="name"></strong></div><button id="closeBtn" aria-label="关闭效果图"><svg><use href="#close"/></svg></button></div>
-<div id="photoBox"><img id="photo" alt=""><span id="state" role="status"></span></div>
-<div class="viewerFoot"><button id="previous">上一张</button><span id="count"></span><button id="next">下一张</button></div></div>
-</dialog>
-<script defer src="ui.js?v=f552100e"></script>
-</body></html>
+<dialog aria-label="放大查看"><div id="canvas"><img id="big" alt=""></div><button class="circle exit" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button><div class="bar"><button class="circle" data-dir="-1" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><span id="bigCaption"></span><button class="circle" data-dir="1" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div></dialog>
+<script>
+const groups=[[{"name":"临水地面视角","key":"street","ref":["groundmodel"]}],[{"name":"后排座席与楼梯","key":"f11","xy":[59.91228070175438,85.90369853454291],"ref":["p3","p2"]},{"name":"金顶3079主题墙","key":"f12","xy":[90.52631578947368,54.291695743196094],"ref":["p2","p1"]},{"name":"乐山小吃明档","key":"f13","xy":[59.82456140350877,23.16817864619679],"ref":["p4"]},{"name":"入口特产柜","key":"f14","xy":[86.57894736842105,22.60990928122819],"ref":["p1","p2"]},{"name":"特产陈列与传餐窗","key":"f15","xy":[39.64912280701754,63.22400558269365],"ref":["p3"]},{"name":"临街出餐窗内侧","key":"f16","xy":[41.49122807017544,13.258897418004187],"ref":["p4","p1"]},{"name":"后厨备餐区","key":"f17","xy":[18.24561403508772,54.98953244940684],"ref":["p4","p1"]}],[{"name":"中轴花箱与踏步","key":"f21","xy":[45.75,32.68229166666667],"ref":["p10"]},{"name":"云海日出墙餐位","key":"f22","xy":[7.083333333333333,18.033854166666668],"ref":["p6"]},{"name":"云海题字墙餐位","key":"f23","xy":[6.5,49.934895833333336],"ref":["p5"]},{"name":"六床休息区","key":"f24","xy":[57.083333333333336,61.39322916666667],"ref":["p5"]},{"name":"楼梯口与侧窗","key":"f25","xy":[94.83333333333333,19.401041666666668],"ref":["p7"]},{"name":"窗边卡座","key":"f26","xy":[94.41666666666667,48.567708333333336],"ref":["p7","p10"]},{"name":"水墨墙餐位","key":"f27","xy":[52.25,4.036458333333334],"ref":["p8","p9"]}]],assets={"street":"views/street.webp","groundmodel":"views/groundmodel.webp","f11":"views/f11.webp","f11-sm":"views/f11-sm.webp","p3":"views/p3.webp","p2":"views/p2.webp","f12":"views/f12.webp","f12-sm":"views/f12-sm.webp","p1":"views/p1.webp","f13":"views/f13.webp","f13-sm":"views/f13-sm.webp","p4":"views/p4.webp","f14":"views/f14.webp","f14-sm":"views/f14-sm.webp","f15":"views/f15.webp","f15-sm":"views/f15-sm.webp","f16":"views/f16.webp","f16-sm":"views/f16-sm.webp","f17":"views/f17.webp","f17-sm":"views/f17-sm.webp","f21":"views/f21.webp","f21-sm":"views/f21-sm.webp","p10":"views/p10.webp","f22":"views/f22.webp","f22-sm":"views/f22-sm.webp","p6":"views/p6.webp","f23":"views/f23.webp","f23-sm":"views/f23-sm.webp","p5":"views/p5.webp","f24":"views/f24.webp","f24-sm":"views/f24-sm.webp","f25":"views/f25.webp","f25-sm":"views/f25-sm.webp","p7":"views/p7.webp","f26":"views/f26.webp","f26-sm":"views/f26-sm.webp","f27":"views/f27.webp","f27-sm":"views/f27-sm.webp","p8":"views/p8.webp","p9":"views/p9.webp"};
+const $=v=>document.querySelector(v),all=v=>[...document.querySelectorAll(v)],fmt=v=>String(v).padStart(2,'0')
+let floor=0,ix=0,sub=0,pair=false,zoomRef=false
+const positions=[0,0,0],dialog=$('dialog'),box=$('#canvas')
+function createButton(name,cls,fn){let b=document.createElement('button');b.className=cls;b.setAttribute("aria-label",name);b.title=name;b.onclick=fn;return b}
+function scrollMain(){if(!dialog.open && scrollY>12)scrollTo(0,0)}
+function jump(i){ix=i;sub=0;render();scrollMain()}
+function makeTiles(){
+ const t=$(".strip");t.replaceChildren();if(!floor)return;
+ groups[floor].forEach((s,i)=>{
+ let b=createButton(s.name,'tile',()=>jump(i));b.dataset.idx=i
+ b.innerHTML='<img alt=""><span><i>'+fmt(i+1)+'</i>'+s.name+'</span>'
+ b.firstChild.src=assets[s.key+'-sm'];t.appendChild(b)})
+}
+for(const k of [1,2])groups[k].forEach((s,i)=>{
+ let b=createButton((i+1)+' '+s.name,'pin',()=>jump(i));b.dataset.idx=i;b.textContent=i+1;
+ b.style.left=s.xy[0]+'%';b.style.top=s.xy[1]+'%';$('#level'+k).appendChild(b)
+})
+function render(){
+ document.body.classList.toggle('f1',floor===1);document.body.classList.toggle('f2',floor===2);positions[floor]=ix
+ const list=groups[floor],pic=list[ix],r=pic.ref[sub],id=fmt(ix+1),label=floor?'PDF 第 '+r.slice(1)+' 页':'模型视角'
+ document.body.classList.toggle('exterior',floor===0);document.body.classList.toggle('together',pair)
+ all('[data-floor]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.floor===floor)))
+ $('#n').textContent=$('.index').textContent=id;$('#total').textContent=fmt(list.length)
+ $('h2').textContent=pic.name;$('#img').alt=pic.name
+ if($('#img').dataset.key!==pic.key){$('#img').src=assets[pic.key];$('#img').dataset.key=pic.key}
+ if(floor&&!pair){
+  const target=$('#level'+floor+' [data-plan]');
+  if(target){
+   target.setAttribute(floor===1?'href':'src',target.dataset.plan)
+   target.removeAttribute('data-plan')
+  }
+ }
+ $('#mapWrap').hidden=floor===0||pair
+ $('#level1').hidden=floor!==1;$('#level2').hidden=floor!==2
+ $('#mapTitle').textContent=floor===1?'一楼平面':'二楼平面'
+ $('.strip').hidden=floor===0
+ if($('.strip').dataset.view!==floor+'-'+pair){makeTiles();$('.strip').dataset.view=floor+'-'+pair}
+ all('[data-idx]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.idx)===ix)))
+ $('#ref').hidden=$('#renderTag').hidden=!pair
+ $('#compare').setAttribute('aria-pressed',String(pair));$('#compare span').textContent=pair?'返回看图':floor?'原图对照':'模型对照'
+ $('#refCaption').textContent=$('#refImage').alt=label
+ if(pair)$('#refImage').src=assets[r]
+ $('.refs').replaceChildren()
+ if(pair&&floor&&pic.ref.length>1)pic.ref.forEach((key,j)=>{
+ const b=createButton('PDF 第 '+key.slice(1)+' 页','',()=>{sub=j;render()})
+ b.textContent='第 '+key.slice(1)+' 页';b.setAttribute('aria-pressed',String(j===sub));$('.refs').append(b)})
+ if(dialog.open){
+ box.classList.remove('detail');box.scrollTop=box.scrollLeft=0
+ $('#big').src=assets[zoomRef?r:pic.key];$('#big').alt=zoomRef?label:pic.name
+ $('#bigCaption').textContent=id+'　'+(zoomRef?label:pic.name)}
+}
+function step(d){
+ const i=ix+d
+ if(i>=0&&i<groups[floor].length)ix=i
+ else{floor=(floor+3+d)%3;ix=d>0?0:groups[floor].length-1}
+ sub=0;render();scrollMain()
+}
+all('[data-floor]').forEach(b=>b.onclick=()=>{floor=+b.dataset.floor;ix=positions[floor];sub=0;pair=false;render();scrollMain()})
+all('[data-dir]').forEach(b=>b.onclick=()=>step(+b.dataset.dir))
+$('#compare').onclick=()=>{pair=!pair;sub=0;render();scrollMain()}
+function openBig(isRef){zoomRef=isRef;dialog.showModal();render()}
+$('#hero').onclick=()=>openBig(false);$('#ref').onclick=()=>openBig(true)
+$('.exit').onclick=()=>dialog.close()
+$('#big').onclick=e=>{const rect=$('#big').getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;box.classList.toggle('detail');if(box.classList.contains('detail')){box.scrollLeft=box.scrollWidth*x-box.clientWidth/2;box.scrollTop=box.scrollHeight*y-box.clientHeight/2}}
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();step(e.key=='ArrowLeft'?-1:1)}
+ if(/^[1-7]$/.test(e.key)&&Number(e.key)<=groups[floor].length)jump(Number(e.key)-1)
+ if(e.key=='Escape'&&!dialog.open&&pair){pair=false;render()}})
+for(const node of [$('#hero'),$('#ref'),$('#big')]){let x,y
+node.addEventListener('touchstart',e=>{x=null;if(e.touches.length!==1||node===$('#big')&&box.classList.contains('detail'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
+node.addEventListener('touchend',e=>{if(x==null||e.touches.length)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.55){if(e.cancelable)e.preventDefault();step(dx>0?-1:1)}},{passive:false})}
+render()
+</script></body></html>
