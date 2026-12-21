@@ -78,6 +78,7 @@ header{display:grid;grid-template-columns:1fr auto;row-gap:14px;margin-bottom:14
 #level1{aspect-ratio:1140/1433}#level2{aspect-ratio:1200/1536}
 #img[data-key="street"]{aspect-ratio:1447/1087}
 #img[data-key^="f1"],.f1 .strip img{aspect-ratio:16/9}
+#img[data-key="f15"]{aspect-ratio:1580/997}
 #img[data-key^="f2"],.f2 .strip img{aspect-ratio:8/5}
 .frame img{background:#ede7de}
 @supports not (height:100svh) { main,.exterior main{width:94%}dialog,#big{height:100vh} }
@@ -107,7 +108,7 @@ header{display:grid;grid-template-columns:1fr auto;row-gap:14px;margin-bottom:14
 </main>
 <dialog aria-label="放大查看"><div id="canvas"><img id="big" alt=""></div><button class="circle exit" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button><div class="bar"><button class="circle" data-dir="-1" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><span id="bigCaption"></span><button class="circle" data-dir="1" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div></dialog>
 <script>
-const groups=[[{"name":"临水地面视角","key":"street","ref":["groundmodel"]}],[{"name":"后排座席与楼梯","key":"f11","xy":[59.91228070175438,85.90369853454291],"ref":["p3","p2"]},{"name":"金顶3079主题墙","key":"f12","xy":[90.52631578947368,54.291695743196094],"ref":["p2","p1"]},{"name":"乐山小吃明档","key":"f13","xy":[59.82456140350877,23.16817864619679],"ref":["p4"]},{"name":"入口特产柜","key":"f14","xy":[86.57894736842105,22.60990928122819],"ref":["p1","p2"]},{"name":"特产陈列与传餐窗","key":"f15","xy":[39.64912280701754,63.22400558269365],"ref":["p3"]},{"name":"临街出餐窗内侧","key":"f16","xy":[41.49122807017544,13.258897418004187],"ref":["p4","p1"]},{"name":"后厨备餐区","key":"f17","xy":[18.24561403508772,54.98953244940684],"ref":["p4","p1"]}],[{"name":"中轴花箱与踏步","key":"f21","xy":[45.75,32.68229166666667],"ref":["p10"]},{"name":"云海日出墙餐位","key":"f22","xy":[7.083333333333333,18.033854166666668],"ref":["p6"]},{"name":"云海题字墙餐位","key":"f23","xy":[6.5,49.934895833333336],"ref":["p5"]},{"name":"六床休息区","key":"f24","xy":[57.083333333333336,61.39322916666667],"ref":["p5"]},{"name":"楼梯口与侧窗","key":"f25","xy":[94.83333333333333,19.401041666666668],"ref":["p7"]},{"name":"窗边卡座","key":"f26","xy":[94.41666666666667,48.567708333333336],"ref":["p7","p10"]},{"name":"水墨墙餐位","key":"f27","xy":[52.25,4.036458333333334],"ref":["p8","p9"]}]],assets={"street":"views/street.webp","groundmodel":"views/groundmodel.webp","f11":"views/f11.webp","f11-sm":"views/f11-sm.webp","p3":"views/p3.webp","p2":"views/p2.webp","f12":"views/f12.webp","f12-sm":"views/f12-sm.webp","p1":"views/p1.webp","f13":"views/f13.webp","f13-sm":"views/f13-sm.webp","p4":"views/p4.webp","f14":"views/f14.webp","f14-sm":"views/f14-sm.webp","f15":"views/f15.webp","f15-sm":"views/f15-sm.webp","f16":"views/f16.webp","f16-sm":"views/f16-sm.webp","f17":"views/f17.webp","f17-sm":"views/f17-sm.webp","f21":"views/f21.webp","f21-sm":"views/f21-sm.webp","p10":"views/p10.webp","f22":"views/f22.webp","f22-sm":"views/f22-sm.webp","p6":"views/p6.webp","f23":"views/f23.webp","f23-sm":"views/f23-sm.webp","p5":"views/p5.webp","f24":"views/f24.webp","f24-sm":"views/f24-sm.webp","f25":"views/f25.webp","f25-sm":"views/f25-sm.webp","p7":"views/p7.webp","f26":"views/f26.webp","f26-sm":"views/f26-sm.webp","f27":"views/f27.webp","f27-sm":"views/f27-sm.webp","p8":"views/p8.webp","p9":"views/p9.webp"};
+const groups=[[{"name":"临水地面视角","key":"street","ref":["groundmodel"]}],[{"name":"后排座席与楼梯","key":"f11","xy":[59.91228070175438,85.90369853454291],"ref":["p3","p2"]},{"name":"金顶3079主题墙","key":"f12","xy":[90.52631578947368,54.291695743196094],"ref":["p2","p1"]},{"name":"乐山小吃明档","key":"f13","xy":[59.82456140350877,23.16817864619679],"ref":["p4"]},{"name":"入口特产柜","key":"f14","xy":[86.57894736842105,22.60990928122819],"ref":["p1","p2"]},{"name":"特产陈列与传餐窗","key":"f15","xy":[39.64912280701754,63.22400558269365],"ref":["p3"]},{"name":"临街出餐窗内侧","key":"f16","xy":[41.49122807017544,13.258897418004187],"ref":["p4","p1"]},{"name":"后厨备餐区","key":"f17","xy":[18.24561403508772,54.98953244940684],"ref":["p4","p1"]}],[{"name":"中轴花箱与踏步","key":"f21","xy":[45.75,32.68229166666667],"ref":["p10"]},{"name":"云海日出墙餐位","key":"f22","xy":[7.083333333333333,18.033854166666668],"ref":["p6"]},{"name":"云海题字墙餐位","key":"f23","xy":[6.5,49.934895833333336],"ref":["p5"]},{"name":"六床休息区","key":"f24","xy":[57.083333333333336,61.39322916666667],"ref":["p5"]},{"name":"楼梯口与侧窗","key":"f25","xy":[94.83333333333333,19.401041666666668],"ref":["p7"]},{"name":"窗边卡座","key":"f26","xy":[94.41666666666667,48.567708333333336],"ref":["p7","p10"]},{"name":"水墨墙餐位","key":"f27","xy":[52.25,4.036458333333334],"ref":["p8","p9"]}]],assets={"street":"views/street.webp","groundmodel":"views/groundmodel.webp","f11":"views/f11.webp","f11-sm":"views/f11-sm.webp","p3":"views/p3.webp","p2":"views/p2.webp","f12":"views/f12.webp","f12-sm":"views/f12-sm.webp","p1":"views/p1.webp","f13":"views/f13.webp","f13-sm":"views/f13-sm.webp","p4":"views/p4.webp","f14":"views/f14.webp","f14-sm":"views/f14-sm.webp","f15":"views/f15.webp?v=pdf3","f15-sm":"views/f15-sm.webp?v=pdf3","f16":"views/f16.webp","f16-sm":"views/f16-sm.webp","f17":"views/f17.webp","f17-sm":"views/f17-sm.webp","f21":"views/f21.webp","f21-sm":"views/f21-sm.webp","p10":"views/p10.webp","f22":"views/f22.webp","f22-sm":"views/f22-sm.webp","p6":"views/p6.webp","f23":"views/f23.webp","f23-sm":"views/f23-sm.webp","p5":"views/p5.webp","f24":"views/f24.webp","f24-sm":"views/f24-sm.webp","f25":"views/f25.webp","f25-sm":"views/f25-sm.webp","p7":"views/p7.webp","f26":"views/f26.webp","f26-sm":"views/f26-sm.webp","f27":"views/f27.webp","f27-sm":"views/f27-sm.webp","p8":"views/p8.webp","p9":"views/p9.webp"};
 const $=v=>document.querySelector(v),all=v=>[...document.querySelectorAll(v)],fmt=v=>String(v).padStart(2,'0')
 let floor=0,ix=0,sub=0,pair=false,zoomRef=false
 const positions=[0,0,0],dialog=$('dialog'),box=$('#canvas')
@@ -128,6 +129,9 @@ for(const k of [1,2])groups[k].forEach((s,i)=>{
 function render(){
  document.body.classList.toggle('f1',floor===1);document.body.classList.toggle('f2',floor===2);positions[floor]=ix
  const list=groups[floor],pic=list[ix],r=pic.ref[sub],id=fmt(ix+1),label=floor?'PDF 第 '+r.slice(1)+' 页':'模型视角'
+ const original=pic.key==='f15'
+ if(original)pair=false
+ $('#compare').hidden=original
  document.body.classList.toggle('exterior',floor===0);document.body.classList.toggle('together',pair)
  all('[data-floor]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.floor===floor)))
  $('#n').textContent=$('.index').textContent=id;$('#total').textContent=fmt(list.length)
@@ -180,5 +184,10 @@ window.addEventListener('keydown',e=>{
 for(const node of [$('#hero'),$('#ref'),$('#big')]){let x,y
 node.addEventListener('touchstart',e=>{x=null;if(e.touches.length!==1||node===$('#big')&&box.classList.contains('detail'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
 node.addEventListener('touchend',e=>{if(x==null||e.touches.length)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.55){if(e.cancelable)e.preventDefault();step(dx>0?-1:1)}},{passive:false})}
-render()
+function initialView(){
+ const at=/^#([12])-([1-7])$/.exec(location.hash)
+ floor=at?Number(at[1]):0;ix=at?Number(at[2])-1:0;pair=false;sub=0;render();scrollMain()
+}
+window.addEventListener('hashchange',initialView)
+initialView()
 </script></body></html>
