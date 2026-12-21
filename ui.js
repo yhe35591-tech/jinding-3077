@@ -1,26 +1,32 @@
 'use strict'
 const byId=id=>document.getElementById(id)
 const tabs=[...byId('floors').children],levelNames=tabs.map(el=>el.textContent.trim())
+function artwork(id){
+ const stem='art/v'+String(id).padStart(2,'0')
+ const version=id===6?'':'?v=f552100e'
+ return {small:stem+'-s.webp'+version,full:stem+'.webp'+version}
+}
+// The exterior retains its original ID. Interiors follow the approved PDF page order.
 const shots=[
  [6,0,'临水门头',[4.58,3.97,-11.735]],
  [5,1,'餐厅入口',[6.525,1.52,-10.73]],
- [3,1,'峨眉标识墙',[8.53,1.92,-5.45]],
- [8,1,'金顶传餐窗',[3.36,1.53,-5.97]],
- [9,1,'明档点餐台',[5.59,1.50,-9.11]],
+ [3,1,'金顶标识墙',[8.53,1.92,-5.45]],
+ [8,1,'传餐窗与礼架',[3.36,1.53,-5.97]],
+ [9,1,'乐山小吃明档',[5.59,1.50,-9.11]],
  [2,2,'云海山墙',[8.39,4.76,-5.57]],
  [1,2,'坡顶餐区',[8.39,4.66,-2.12]],
- [4,2,'梯间山墙',[.30,4.55,-2.25]],
- [7,2,'低檐长墙',[4.38,4.40,-.32]],
- [10,2,'中轴花箱',[4.74,4.02,-3.85]],
- [11,2,'北侧踏步',[3.75,3.47,-7.14]]
-].map(([id,floor,name,pos])=>({id,floor,name,pos,path:'art/v'+String(id).padStart(2,'0')}))
+ [4,2,'梯间双窗',[.30,4.55,-2.25]],
+ [7,2,'水墨长墙',[4.38,4.40,-.32]],
+ [11,2,'卡座地台',[3.75,3.47,-7.14]],
+ [10,2,'中轴花箱',[4.74,4.02,-3.85]]
+].map(([id,floor,name,pos])=>({id,floor,name,pos,...artwork(id)}))
 const viewer=byId('viewer'),photo=byId('photo'),film=byId('film'),spots=byId('spots')
 let active=0,level=0,engine=null,failed=false,mode='loading',lastFocus,req=0
 shots.forEach((item,i)=>{
  const btn=document.createElement('button'),dot=document.createElement('button')
  btn.className='tile'+([1,5].includes(i)?' gap':'')
  btn.setAttribute('aria-label',levelNames[item.floor]+' · '+item.name)
- btn.innerHTML='<img alt="" src="'+item.path+'-s.webp"><span>'+item.name+'</span>'
+ btn.innerHTML='<img alt="" src="'+item.small+'"><span>'+item.name+'</span>'
  dot.className='spot';dot.setAttribute('aria-label','查看'+item.name+'效果图')
  dot.innerHTML='<i></i><b>'+item.name+(i===0?' · 看效果图':'')+'</b>'
  if(!i)dot.dataset.main='1'
@@ -49,7 +55,7 @@ function setFloor(n,focus=true){
 }
 function showFallback(){
  const s=shots[active]
- byId('stage').style.backgroundImage='url("'+s.path+'.webp")'
+ byId('stage').style.backgroundImage='url("'+s.full+'")'
  byId('stage').onclick=()=>openArt(active)
  byId('tip').textContent='当前为平面预览，点缩略图查看'
 }
@@ -65,11 +71,11 @@ function openArt(i){
  if(shot.floor!==level)setFloor(shot.floor,false)
  byId('tag').textContent=levelNames[shot.floor];byId('name').textContent=shot.name
  byId('count').textContent=(i+1)+' / '+shots.length
- byId('state').textContent='';photo.alt=shot.name+'效果图';photo.src=shot.path+'-s.webp'
+ byId('state').textContent='';photo.alt=shot.name+'效果图';photo.src=shot.small
  const ticket=++req,large=new Image()
  large.onload=()=>{if(ticket===req){photo.src=large.src;byId('state').textContent=''}}
  large.onerror=()=>{if(ticket===req)byId('state').textContent='高清图加载失败，轻触图片重试'}
- large.src=shot.path+'.webp'
+ large.src=shot.full
  if(!viewer.open){viewer.showModal();byId('closeBtn').focus()}
 }
 viewer.onclose=()=>{if(lastFocus&&lastFocus.isConnected&&!lastFocus.hidden)lastFocus.focus({preventScroll:true});else shots[active].btn.focus({preventScroll:true})}
